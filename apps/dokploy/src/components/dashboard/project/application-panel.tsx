@@ -20,6 +20,7 @@ import { ShowPreviewDeployments } from "~/components/dashboard/application/previ
 import { ShowSchedules } from "~/components/dashboard/application/schedules/show-schedules";
 import { UpdateApplication } from "~/components/dashboard/application/update-application";
 import { ShowVolumeBackups } from "~/components/dashboard/application/volume-backups/show-volume-backups";
+import { ShowContainerFileSystem } from "~/components/dashboard/docker/file-system/show-container-file-system";
 import { AssignNetworks } from "~/components/dashboard/networks/assign-networks";
 import { TransferService } from "~/components/dashboard/shared/transfer-service";
 import { api } from "~/utils/api";
@@ -82,6 +83,17 @@ export const ApplicationPanel = ({ service }: { service: CanvasService }) => {
 						<ShowDockerLogs
 							appName={data?.appName || ""}
 							serverId={serverId}
+							serviceId={applicationId}
+						/>
+					),
+				},
+				{
+					id: "file-system",
+					label: "Files System",
+					hidden: !permissions?.containerFilesystem.read,
+					content: (
+						<ShowContainerFileSystem
+							serviceType="application"
 							serviceId={applicationId}
 						/>
 					),

@@ -82,6 +82,8 @@ const staticApiRoutes: Record<string, ApiRoute> = {
 	"/api/mcp": () => import("./routes/mcp"),
 	"/api/health": () => import("./routes/health"),
 	"/api/agent/metrics": () => import("./routes/agent/metrics"),
+	"/api/filesystem/download": () => import("./routes/filesystem/download"),
+	"/api/filesystem/upload": () => import("./routes/filesystem/upload"),
 	"/api/deploy/github": () => import("./routes/deploy/github"),
 	"/api/stripe/webhook": () => import("./routes/stripe/webhook"),
 	"/api/providers/github/setup": () =>
@@ -123,7 +125,9 @@ const isBlockedInDemo = (method: string, pathname: string) => {
 	}
 	return (
 		method !== "GET" ||
-		["deploy", "stripe", "providers", "connect"].includes(first ?? "")
+		["deploy", "stripe", "providers", "connect", "filesystem"].includes(
+			first ?? "",
+		)
 	);
 };
 

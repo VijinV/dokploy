@@ -18,6 +18,7 @@ const HIDDEN_PROCEDURES = new Set([
 	"docker.readContainerFile",
 	"dockerVolume.listVolumeFiles",
 	"dockerVolume.readVolumeFile",
+	"filesystem.readFile",
 	"sandbox.readFile",
 	"settings.readTraefikEnv",
 ]);

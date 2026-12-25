@@ -16,6 +16,7 @@ import { ShowDockerLogsCompose } from "~/components/dashboard/compose/logs/show"
 import { ShowDockerLogsStack } from "~/components/dashboard/compose/logs/show-stack";
 import { UpdateCompose } from "~/components/dashboard/compose/update-compose";
 import { ShowBackups } from "~/components/dashboard/database/backups/show-backups";
+import { ShowContainerFileSystem } from "~/components/dashboard/docker/file-system/show-container-file-system";
 import { AssignComposeNetworks } from "~/components/dashboard/networks/assign-compose-networks";
 import { TransferService } from "~/components/dashboard/shared/transfer-service";
 import { ComposeResourceLimits } from "~/components/proprietary/resource-limits/compose-resource-limits";
@@ -103,6 +104,17 @@ export const ComposePanel = ({ service }: { service: CanvasService }) => {
 								serviceId={composeId}
 							/>
 						),
+				},
+				{
+					id: "file-system",
+					label: "Files System",
+					hidden: !permissions?.containerFilesystem.read,
+					content: (
+						<ShowContainerFileSystem
+							serviceType="compose"
+							serviceId={composeId}
+						/>
+					),
 				},
 				{
 					id: "monitoring",

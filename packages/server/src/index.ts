@@ -19,6 +19,7 @@ export * from "./services/certificate-conflicts";
 export * from "./services/cloud-server";
 export * from "./services/cluster";
 export * from "./services/compose";
+export * from "./services/container-filesystem";
 export * from "./services/deployment";
 export * from "./services/destination";
 export * from "./services/dns-provider";

@@ -5,6 +5,7 @@ import { ShowEnvironment } from "~/components/dashboard/application/environment/
 import { ShowDockerLogs } from "~/components/dashboard/application/logs/show";
 import { ShowSchedules } from "~/components/dashboard/application/schedules/show-schedules";
 import { ShowBackups } from "~/components/dashboard/database/backups/show-backups";
+import { ShowContainerFileSystem } from "~/components/dashboard/docker/file-system/show-container-file-system";
 import { AssignNetworks } from "~/components/dashboard/networks/assign-networks";
 import { ShowCustomCommand } from "~/components/dashboard/postgres/advanced/show-custom-command";
 import { RebuildDatabase } from "~/components/dashboard/shared/rebuild-database";
@@ -62,6 +63,17 @@ export const DatabasePanel = ({ service, type }: Props) => {
 						<ShowDockerLogs
 							appName={data?.appName || ""}
 							serverId={serverId}
+							serviceId={service.id}
+						/>
+					),
+				},
+				{
+					id: "file-system",
+					label: "Files System",
+					hidden: !permissions?.containerFilesystem.read,
+					content: (
+						<ShowContainerFileSystem
+							serviceType={type}
 							serviceId={service.id}
 						/>
 					),

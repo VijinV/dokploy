@@ -89,6 +89,7 @@ export const SENSITIVE_QUERY_PATHS = new Set([
 	"docker.readContainerFile",
 	"docker.getConfig",
 	"dockerVolume.readVolumeFile",
+	"filesystem.readFile",
 	"mounts.readFileContent",
 	"patch.readRepoFile",
 	"sandbox.readFile",

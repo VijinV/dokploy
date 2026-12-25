@@ -12,6 +12,7 @@ const AUDITED_ROUTES: Array<[RegExp, string | null]> = [
 	[/^\/api\/deploy\/[^/]+$/, "/api/deploy/[refreshToken]"],
 	[/^\/api\/connect\/[^/]+$/, "/api/connect/[token]"],
 	[/^\/api\/stripe\/webhook$/, "/api/stripe/webhook"],
+	[/^\/api\/filesystem\/(?:download|upload)$/, null],
 	[/^\/api\/providers\/[\w/-]+$/, null],
 ];
 
